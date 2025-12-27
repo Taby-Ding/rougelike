@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>9x9 2048游戏</title>
+    <link rel="stylesheet" href="2048_game.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>2048游戏</h1>
+        
+        <!-- 模式选择界面 -->
+        <div id="mode-selection" class="mode-selection">
+            <h2>选择游戏模式</h2>
+            <div class="mode-options">
+                <div class="mode-option" data-mode="campaign">
+                    <h3>闯关模式</h3>
+                    <p>从9x9格开始，每合成一个2048升级关卡</p>
+                </div>
+                <div class="mode-option" data-mode="endless">
+                    <h3>无尽模式</h3>
+                    <p>选择难度，直到无法移动为止</p>
+                    <div class="difficulty-selection" id="endless-difficulty">
+                        <label>选择难度:</label>
+                        <select id="endless-difficulty-select">
+                            <option value="1">难度1 (9x9)</option>
+                            <option value="2">难度2 (8x8)</option>
+                            <option value="3">难度3 (7x7)</option>
+                            <option value="4">难度4 (6x6)</option>
+                            <option value="5">难度5 (5x5)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button id="start-game-button">开始游戏</button>
+        </div>
+        
+        <!-- 游戏界面 -->
+        <div id="game-interface" class="game-interface" style="display: none;">
+            <div class="info-bar">
+                <div class="score-container">
+                    得分: <span id="score">0</span>
+                </div>
+                <div class="time-container">
+                    时间: <span id="time">00:00</span>
+                </div>
+                <div class="level-container">
+                    关卡: <span id="level">1</span>
+                </div>
+            </div>
+            <div id="game-board"></div>
+            <div class="game-message">
+                <p id="message"></p>
+                <button id="restart-button">重新开始</button>
+                <button id="back-to-mode-button">返回模式选择</button>
+            </div>
+        </div>
+    </div>
+    <script src="2048_game.js"></script>
+</body>
+</html>
